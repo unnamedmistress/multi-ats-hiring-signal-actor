@@ -1,0 +1,74 @@
+{
+  "name": "Daily 24h ATS Hiring Signals (Apify -> Slack / CRM)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 24 }]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Daily 8AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://<YOUR_ACTOR_STANDBY_URL>.apify.actor/api/hiring-signals",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"domains\": [\"stripe.com\", \"linear.app\", \"brex.com\", \"datadoghq.com\"],\n  \"postedWithinHours\": 24,\n  \"roleKeywords\": [\"RevOps\", \"Data\", \"Security\", \"Product\"],\n  \"includeDescriptionText\": false\n}",
+        "options": {}
+      },
+      "id": "apify-standby-call",
+      "name": "Fetch 24h ATS Hiring Signals",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "signals",
+        "options": {}
+      },
+      "id": "split-signals",
+      "name": "Split Hiring Signals",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.tech_mentions.length }}",
+              "operation": "larger",
+              "value2": 0
+            }
+          ]
+        }
+      },
+      "id": "filter-tech-intent",
+      "name": "Has Tech-Intent Signal",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [940, 300]
+    }
+  ],
+  "connections": {
+    "Daily 8AM Trigger": {
+      "main": [[{ "node": "Fetch 24h ATS Hiring Signals", "type": "main", "index": 0 }]]
+    },
+    "Fetch 24h ATS Hiring Signals": {
+      "main": [[{ "node": "Split Hiring Signals", "type": "main", "index": 0 }]]
+    },
+    "Split Hiring Signals": {
+      "main": [[{ "node": "Has Tech-Intent Signal", "type": "main", "index": 0 }]]
+    }
+  }
+}

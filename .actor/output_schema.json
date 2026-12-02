@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Multi-ATS 24h Hiring Signal & Tech-Intent Output",
+  "properties": {
+    "hiringSignals": {
+      "type": "string",
+      "title": "Matched Hiring Signals (JSON)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

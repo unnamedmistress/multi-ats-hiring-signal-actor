@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "multi-ats-hiring-signal-enricher",
+  "title": "Multi-ATS 24h Hiring Signal & Tech-Intent Enricher (MCP)",
+  "description": "Pure-HTTP batch enricher for Clay, n8n, and AI agents. Auto-discovers ATS boards from company domains, removes 200-job caps, filters true last-24h postings, and extracts B2B tech-stack & salary buying signals into compact JSON.",
+  "version": "1.0",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512,
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "usesStandbyMode": true
+}

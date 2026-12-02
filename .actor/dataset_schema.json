@@ -1,0 +1,28 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Hiring Signals Overview",
+      "transformation": {
+        "fields": [
+          "company_domain",
+          "ats",
+          "title",
+          "seniority",
+          "remote_type",
+          "salary_min",
+          "salary_max",
+          "published_at",
+          "is_new_24h",
+          "tech_mentions",
+          "intent_triggers",
+          "apply_url"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}

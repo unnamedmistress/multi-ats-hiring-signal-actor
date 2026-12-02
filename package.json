@@ -1,0 +1,17 @@
+{
+  "name": "multi-ats-hiring-signal-actor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Pure-HTTP Multi-ATS 24-Hour Hiring Signal & Tech-Intent Batch Enricher (Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee) for Clay, n8n, and MCP.",
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "node src/main.mjs",
+    "probe": "node scripts/probe_200_domains.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

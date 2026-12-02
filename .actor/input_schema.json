@@ -1,0 +1,61 @@
+{
+  "title": "Multi-ATS 24-Hour Hiring Signal & Tech-Intent Enricher",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Company Domains (Auto-Discover ATS)",
+      "type": "array",
+      "description": "List of company domains (e.g., stripe.com, linear.app, datadoghq.com). The Actor auto-discovers their Greenhouse, Lever, Ashby, SmartRecruiters, Workable, or Recruitee board.",
+      "editor": "stringList",
+      "prefill": ["stripe.com", "linear.app", "vercel.com"]
+    },
+    "boardSlugs": {
+      "title": "Explicit ATS Board Slugs (Optional)",
+      "type": "array",
+      "description": "Optional explicit ATS slugs in 'ats:slug' format (e.g., 'greenhouse:stripe', 'ashby:linear', 'lever:netflix').",
+      "editor": "stringList"
+    },
+    "atsPlatforms": {
+      "title": "Enabled ATS Platforms",
+      "type": "array",
+      "description": "Public HTTP-JSON ATS platforms to check during domain auto-discovery.",
+      "default": ["greenhouse", "ashby", "lever", "smartrecruiters", "workable", "recruitee"],
+      "editor": "stringList"
+    },
+    "postedWithinHours": {
+      "title": "Posted Within Hours (Delta Filter)",
+      "type": "integer",
+      "description": "Only return jobs newly published within this window (e.g., 24 for daily alerts, 168 for weekly). Set to 0 to return all open jobs.",
+      "default": 24,
+      "minimum": 0,
+      "maximum": 8760
+    },
+    "roleKeywords": {
+      "title": "Title / Role Keywords Filter (Optional)",
+      "type": "array",
+      "description": "Optional case-insensitive keywords to match against job titles (e.g., RevOps, Data Engineer, Security, Head of Sales).",
+      "editor": "stringList"
+    },
+    "customTechKeywords": {
+      "title": "Extra Tech / Buying-Intent Keywords (Optional)",
+      "type": "array",
+      "description": "Additional tools or buying triggers to detect inside job descriptions on top of the built-in B2B tech dictionary.",
+      "editor": "stringList"
+    },
+    "includeDescriptionText": {
+      "title": "Include Raw Description Text",
+      "type": "boolean",
+      "description": "Keep false (default) to avoid LLM token bloat and return compact <350-token JSON per job.",
+      "default": false
+    },
+    "concurrency": {
+      "title": "Max Concurrent HTTP Requests",
+      "type": "integer",
+      "description": "Maximum number of parallel HTTP requests when scanning domains and ATS boards (1-30).",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 30
+    }
+  }
+}
